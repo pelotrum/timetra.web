@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body id="top">
+
+<!-- Обе ссылки .download работают и без JavaScript. Скрипт уточняет версию и адрес файла. -->
 <header class="wrap">
 <a class="brand" href="#top"><svg width="38" height="38" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0f6e5c"/><path fill="white" d="M6 7h18v4H6zM9 14h5v10H9z"/><path fill="#83e6c0" d="M17 14h5v6h-5z"/></svg>Timetra</a>
 <nav><a href="#features">Возможности</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
@@ -22,6 +24,8 @@
 <div class="actions"><a class="button download" href="https://github.com/keshtoim/Timetra/releases/latest/download/Timetra.exe"><svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9v9H0zM11 0h9v9h-9zM0 11h9v9H0zM11 11h9v9h-9z"/></svg>Скачать для Windows</a></div>
 <a class="version" href="https://github.com/keshtoim/Timetra/releases/latest">Windows x64 · Последняя проверенная версия: 1.0.0 от 12 декабря 2026 г.</a>
 </div>
+
+<!-- Исходная сетка показывает нечётную неделю. Переключатель меняет только предметы и их цвета. -->
 <div class="art" role="group" aria-label="Пример расписания. Нажмите на неделю, чтобы переключить её.">
 <div class="book">
 <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -33,6 +37,8 @@
 <small>10:20</small><span class="r">Биология</span><span>Геометрия</span><span class="y">История</span>
 <small>11:25</small><span class="v">Физика</span><span class="b">Английский</span><span class="r">ИЗО</span>
 </div></div>
+
+<!-- Декоративный слой лежит поверх блокнота и не должен перехватывать нажатия. -->
 <svg class="doodle" viewBox="0 0 575 500" aria-hidden="true" stroke="#173f36" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
 <g class="star"><path fill="#ffce55" d="M36 34 62 65 102 56 81 92 101 126 61 117 32 144 33 104 -2 85 37 72Z"/><path d="M41 85v5m16-6v5m-14 9q8 7 15-1M7 48l10 9M15 24l7 13M78 25l-6 13"/></g>
 <g transform="translate(568 284) rotate(29)"><rect x="-18" y="0" width="36" height="181" rx="8" fill="#ffca4c"/><path fill="#ff9984" d="M-18 26V9Q-18 0-8 0H8Q18 0 18 9V26Z"/><path fill="#b4dfce" d="M-18 24h36v16h-36z"/><path d="M-7 42v130M7 42v130" stroke="#df902a"/><path fill="#ffe3bb" d="M-18 178l10-7 8 7 9-7 9 7-18 46z"/><path fill="#173f36" d="M-6 209H6l-6 15z"/></g>
@@ -46,6 +52,8 @@
 <article><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#aadcd5"/><path d="m32 32 11 11M12 20l6 6 10-12"/></svg><h3>Проверьте накладки</h3><p>Два класса в одном кабинете? Учитель занят на другом уроке? Из списка конфликтов можно сразу перейти к нужному уроку и исправить расписание.</p></article>
 <article><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#f8c5a9" stroke="none"/><path d="M5 19Q9 5 25 7q11 1 15 12m0-11v11H29M43 29Q39 43 23 41 12 40 8 29m0 11V29h11"/></svg><h3>Измените один день</h3><p>Если учитель заболел, назначьте замену, перенесите или отмените урок на конкретную дату. На следующей неделе класс вернётся к обычному расписанию.</p></article>
 </div></div></section>
+
+<!-- Ответы раскрываются средствами HTML, независимо от загрузки скрипта. -->
 <section class="questions wrap" id="faq"><h2>Частые вопросы</h2><div>
 <details><summary>Как запустить Timetra?</summary><p>Скачайте Timetra.exe на компьютер с Windows x64 и откройте файл. Устанавливать Python или распаковывать архив не нужно.</p></details>
 <details><summary>Можно перенести расписание из Excel?</summary><p>Да. В разделе «Импорт и экспорт» скачайте шаблон. Для загрузки готовой сетки сначала заполните справочники и нагрузку. Расписание можно выгрузить обратно в XLSX для печати.</p></details>
