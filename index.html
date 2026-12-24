@@ -62,7 +62,18 @@
 <details><summary>Как обновить программу?</summary><p>Закройте Timetra и замените старый Timetra.exe новым файлом. База расписания и настройки хранятся отдельно.</p></details>
 </div></section>
 </main>
-<footer id="contact"><div class="wrap"><h2>Связаться с автором</h2><a href="mailto:the.pelotrum@gmail.com">the.pelotrum@gmail.com</a></div></footer>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Связаться с автором</h2>
+    <button type="button" id="email" title="Скопировать адрес" aria-label="Скопировать адрес the.pelotrum@gmail.com">
+      <span>the.pelotrum@gmail.com</span>
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/>
+      </svg>
+    </button>
+    <span id="copy-status" role="status"></span>
+  </div>
+</footer>
 <script src="./script.js"></script>
 </body>
 </html>

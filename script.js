@@ -47,3 +47,22 @@ async function release() {
 }
 // При недоступности API остаётся прямая ссылка на последний выпуск.
 release().catch(() => {});
+
+// Показываем подтверждение только после записи в буфер обмена.
+const email = document.querySelector('#email');
+const copyStatus = document.querySelector('#copy-status');
+let hideStatus;
+email.addEventListener('click', async () => {
+  const address = email.querySelector('span');
+  clearTimeout(hideStatus);
+  copyStatus.textContent = '';
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    copyStatus.textContent = 'Адрес скопирован';
+  } catch {
+    // При запрете доступа оставляем адрес выделенным для ручного копирования.
+    window.getSelection()?.selectAllChildren(address);
+    copyStatus.textContent = 'Скопируйте выделенный адрес вручную';
+  }
+  hideStatus = setTimeout(() => { copyStatus.textContent = ''; }, 2600);
+});
