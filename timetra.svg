@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 30 30">
+  <title>Timetra Evolution</title>
+  <rect width="30" height="30" rx="8" fill="#0f6e5c"/>
+  <path fill="#fff" d="M6 7h18v4H6zM9 14h5v10H9z"/>
+  <path fill="#83e6c0" d="M17 14h5v6h-5z"/>
+</svg>
