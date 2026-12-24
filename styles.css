@@ -81,5 +81,26 @@ footer .wrap{position:relative}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding:54px 0 70px;gap:34px}.intro{text-align:center}.intro p{margin:28px auto}.actions{justify-content:center}.art{width:min(100%,570px);margin:auto}.columns,.questions{grid-template-columns:1fr;gap:36px}.features,.questions{padding:60px 0}nav{gap:16px}}
 @media(max-width:660px){nav{display:none}header{padding:18px 0}.brand{font-size:23px}.brand img{width:32px;height:32px}h1{font-size:clamp(36px,10vw,56px)}header .button{padding:8px 13px}.art{width:109%;margin-left:-4.5%}.columns{margin-top:36px}summary{font-size:18px}}
 
+/* Галерея: сохраняем пропорции окна приложения до загрузки снимка. */
+.gallery{padding:clamp(48px,6vw,86px) 0;border-bottom:1px solid var(--line)}
+.screens,.controls{display:flex;align-items:center;gap:8px}
+.screens{flex-wrap:wrap;margin:28px 0 22px}
+.screens a,.controls button{font:600 16px/1.4 'Segoe UI',sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 16px;transition:background .2s,color .2s}
+.screens a:hover{background:#e8f2e9}
+.screens [aria-current=true]{background:var(--green);color:white}
+.shot{display:block;position:relative;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 12px 26px #123d341c}
+.shot span{position:absolute;right:10px;bottom:10px;color:white;background:#123d34;border:1px solid #ffffff73;border-radius:9px;font:24px/38px Arial;width:38px;text-align:center}
+.gallery p{margin-top:22px}
+/* Диалог занимает весь экран, оставляя место под управление. */
+.gallery dialog{margin:0;border:0;padding:12px;background:#101916;color:white;width:100%;max-width:none;height:100dvh;max-height:none}
+.gallery dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+.gallery dialog img{width:100%;height:100%;object-fit:contain}
+.controls{justify-content:center}
+.controls strong{min-width:8em;text-align:center;font-size:15px}
+.controls button{background:transparent;color:white;border-color:#ffffff50;font-size:22px;cursor:pointer;padding:5px;width:44px}
+.controls button:hover{background:var(--green)}
+@media(max-width:790px){header nav{display:none}.screens a{padding:9px 11px;font-size:14px}.shot span{font-size:18px;width:28px;line-height:28px}}
+
 /* Отключаем также плавную прокрутку при переходах по якорям. */
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:after{animation:none!important;transition:none!important}}

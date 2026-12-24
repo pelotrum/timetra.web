@@ -66,3 +66,64 @@ email.addEventListener('click', async () => {
   }
   hideStatus = setTimeout(() => { copyStatus.textContent = ''; }, 2600);
 });
+
+// Один индекс управляет снимком на странице и в полноэкранном просмотре.
+const gallery = document.querySelector('.gallery');
+const screens = [...gallery.querySelectorAll('.screens a')];
+const shot = gallery.querySelector('.shot');
+const viewer = gallery.querySelector('dialog');
+const [prev, next, closeViewer] = viewer.querySelectorAll('button');
+let current = 0;
+
+function showScreen(index) {
+  screens[current].removeAttribute('aria-current');
+  current = (index + screens.length) % screens.length;
+  const screen = screens[current];
+  screen.setAttribute('aria-current', 'true');
+  shot.href = screen.href;
+  gallery.querySelector('p').textContent = screen.dataset.caption;
+  viewer.querySelector('strong').textContent = screen.textContent;
+  for (const image of gallery.querySelectorAll('img')) {
+    image.src = screen.href;
+    image.alt = `Timetra: ${screen.textContent}`;
+    if (!reduced.matches) image.animate([{opacity: .45}, {opacity: 1}], 250);
+  }
+}
+
+screens.forEach((screen, index) => screen.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  showScreen(index);
+}));
+shot.addEventListener('click', event => {
+  if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  viewer.showModal();
+  showScreen(current);
+});
+prev.onclick = () => showScreen(current - 1);
+next.onclick = () => showScreen(current + 1);
+closeViewer.onclick = () => viewer.close();
+gallery.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowLeft') showScreen(current - 1);
+  if (event.key === 'ArrowRight') showScreen(current + 1);
+});
+
+// Вертикальная прокрутка и масштабирование двумя пальцами остаются у браузера.
+for (const surface of [shot, viewer.querySelector('img')]) {
+  let start;
+  surface.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  surface.addEventListener('touchend', event => {
+    if (!start || window.visualViewport?.scale > 1) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) {
+      event.preventDefault();
+      showScreen(current + (dx < 0 ? 1 : -1));
+    }
+    start = null;
+  }, {passive:false});
+}

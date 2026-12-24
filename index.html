@@ -14,7 +14,7 @@
 <!-- Обе ссылки .download работают и без JavaScript. Скрипт уточняет версию и адрес файла. -->
 <header class="wrap">
 <a class="brand" href="#top"><img src="./timetra.svg" width="38" height="38" alt="">Timetra</a>
-<nav><a href="#features">Возможности</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
+<nav><a href="#features">Возможности</a><a href="#gallery">Снимки</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
 <a class="button download" href="https://github.com/keshtoim/Timetra/releases/latest/download/Timetra.exe">Скачать <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a>
 </header>
 <main>
@@ -53,6 +53,32 @@
 <article><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#aadcd5"/><path d="m32 32 11 11M12 20l6 6 10-12"/></svg><h3>Проверьте накладки</h3><p>Два класса в одном кабинете? Учитель занят на другом уроке? Из списка конфликтов можно сразу перейти к нужному уроку и исправить расписание.</p></article>
 <article><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#f8c5a9" stroke="none"/><path d="M5 19Q9 5 25 7q11 1 15 12m0-11v11H29M43 29Q39 43 23 41 12 40 8 29m0 11V29h11"/></svg><h3>Измените один день</h3><p>Если учитель заболел, назначьте замену, перенесите или отмените урок на конкретную дату. На следующей неделе класс вернётся к обычному расписанию.</p></article>
 </div></div></section>
+
+<!-- Ссылки открывают оригиналы даже без JavaScript. -->
+<section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">Timetra в работе</h2>
+  <div class="screens">
+    <a href="./screenshots/schedule.webp" aria-current="true" data-caption="Сравните расписание классов и посмотрите, какие уроки ещё нужно расставить.">Расписание</a>
+    <a href="./screenshots/load.webp" data-caption="Проверьте, сколько уроков по каждому предмету уже стоит в сетке на две недели.">Нагрузка</a>
+    <a href="./screenshots/refs.webp" data-caption="Укажите предметы учителя и время, когда он не может вести занятия.">Справочники</a>
+    <a href="./screenshots/check.webp" data-caption="Перейдите от предупреждения к уроку, который попал на недоступное для учителя время.">Проверка</a>
+    <a href="./screenshots/substitutions.webp" data-caption="Посмотрите, у каких классов изменился кабинет или отменился урок в выбранный день.">Замены</a>
+  </div>
+  <a class="shot" href="./screenshots/schedule.webp" aria-label="Увеличить снимок">
+    <img width="1440" height="900" loading="lazy" src="./screenshots/schedule.webp" alt="Timetra: Расписание">
+    <span aria-hidden="true">⛶</span>
+  </a>
+  <p aria-live="polite">Сравните расписание классов и посмотрите, какие уроки ещё нужно расставить.</p>
+  <dialog aria-label="Просмотр снимков Timetra">
+    <img alt="">
+    <div class="controls">
+      <button type="button" aria-label="Предыдущий снимок">←</button>
+      <strong aria-live="polite"></strong>
+      <button type="button" aria-label="Следующий снимок">→</button>
+      <button type="button" aria-label="Закрыть">×</button>
+    </div>
+  </dialog>
+</section>
 
 <!-- Ответы раскрываются средствами HTML, независимо от загрузки скрипта. -->
 <section class="questions wrap" id="faq"><h2>Частые вопросы</h2><div>
