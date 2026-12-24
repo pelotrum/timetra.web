@@ -88,14 +88,24 @@ footer .wrap{position:relative}
 .screens a,.controls button{font:600 16px/1.4 'Segoe UI',sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 16px;transition:background .2s,color .2s}
 .screens a:not([aria-current]):hover{background:#e8f2e9}
 .screens [aria-current=true]{background:var(--green);color:white}
-.shot{display:block;position:relative;cursor:zoom-in}
+/* При формате 16:10 ограничиваем высоту снимка до 75% окна. */
+.shot{display:block;position:relative;cursor:zoom-in;margin-inline:auto;max-width:120vh;max-width:120dvh}
 .shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 12px 26px #123d341c}
 .shot span{position:absolute;right:10px;bottom:10px;color:white;background:#123d34;border:1px solid #ffffff73;border-radius:9px;font:24px/38px Arial;width:38px;text-align:center}
 .gallery p{margin-top:22px}
 /* Диалог занимает весь экран, оставляя место под управление. */
-.gallery dialog{margin:0;border:0;padding:12px;background:#101916;color:white;width:100%;max-width:none;height:100dvh;max-height:none}
-.gallery dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
-.gallery dialog img{width:100%;height:100%;object-fit:contain}
+.gallery dialog{margin:0;border:0;padding:12px;background:#101916;color:white;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none}
+.gallery dialog[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px}
+body:has(.gallery dialog[open]){overflow:hidden}
+.viewport{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.viewport img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.viewport.zoomed img{width:max(1440px,150%);height:auto;cursor:zoom-out}
+@media(max-width:480px){
+  .gallery dialog{padding:6px}
+  .gallery .controls{gap:4px}
+  .gallery .controls strong{min-width:0;flex:1;font-size:14px}
+  .gallery .controls button{width:40px;flex-shrink:0}
+}
 .controls{justify-content:center}
 .controls strong{min-width:8em;text-align:center;font-size:15px}
 .controls button{background:transparent;color:white;border-color:#ffffff50;font-size:22px;cursor:pointer;padding:5px;width:44px}

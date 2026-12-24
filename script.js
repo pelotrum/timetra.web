@@ -72,10 +72,31 @@ const gallery = document.querySelector('.gallery');
 const screens = [...gallery.querySelectorAll('.screens a')];
 const shot = gallery.querySelector('.shot');
 const viewer = gallery.querySelector('dialog');
-const [prev, next, closeViewer] = viewer.querySelectorAll('button');
+const [prev, next, zoom, closeViewer] = viewer.querySelectorAll('button');
+const viewport = viewer.querySelector('.viewport');
+
+// В увеличенном виде прокрутка перемещает снимок, а не переключает разделы.
+function setZoom(enabled, x = 0.5, y = 0.5) {
+  viewport.classList.toggle('zoomed', enabled);
+  zoom.setAttribute('aria-pressed', String(enabled));
+  zoom.setAttribute('aria-label', enabled ? 'Вписать снимок в экран' : 'Увеличить снимок');
+  zoom.textContent = enabled ? '−' : '+';
+  viewport.scrollLeft = enabled ? x * viewport.scrollWidth - viewport.clientWidth / 2 : 0;
+  viewport.scrollTop = enabled ? y * viewport.scrollHeight - viewport.clientHeight / 2 : 0;
+}
+zoom.onclick = () => setZoom(!viewport.classList.contains('zoomed'));
+viewport.querySelector('img').onclick = event => {
+  if (viewport.classList.contains('zoomed')) return setZoom(false);
+  const image = event.currentTarget;
+  const scale = Math.min(image.clientWidth / image.naturalWidth, image.clientHeight / image.naturalHeight);
+  if (!Number.isFinite(scale)) return;
+  setZoom(true, 0.5 + (event.offsetX - image.clientWidth / 2) / (image.naturalWidth * scale),
+    0.5 + (event.offsetY - image.clientHeight / 2) / (image.naturalHeight * scale));
+};
 let current = 0;
 
 function showScreen(index) {
+  setZoom(false);
   screens[current].removeAttribute('aria-current');
   current = (index + screens.length) % screens.length;
   const screen = screens[current];
@@ -117,7 +138,7 @@ for (const surface of [shot, viewer.querySelector('img')]) {
     start = event.touches.length === 1 ? event.touches[0] : null;
   }, {passive:true});
   surface.addEventListener('touchend', event => {
-    if (!start || window.visualViewport?.scale > 1) return;
+    if (!start || viewport.classList.contains('zoomed') || window.visualViewport?.scale > 1) return;
     const end = event.changedTouches[0];
     const dx = end.clientX - start.clientX;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) {
