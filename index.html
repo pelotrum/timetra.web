@@ -7,6 +7,7 @@
 <meta name="description" content="Составляйте расписание школы на две недели, проверяйте накладки и оформляйте замены на конкретную дату. Скачать Timetra для Windows x64.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="./timetra.svg">
+<script src="./theme.js"></script>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body id="top">
@@ -15,7 +16,15 @@
 <header class="wrap">
 <a class="brand" href="#top"><img src="./timetra.svg" width="38" height="38" alt="">Timetra</a>
 <nav><a href="#features">Возможности</a><a href="#gallery">Снимки</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
-<a class="button download" href="https://github.com/keshtoim/Timetra/releases/latest/download/Timetra.exe">Скачать <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a>
+<div class="header-actions">
+  <button id="theme" type="button" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+  <a class="button download" href="https://github.com/keshtoim/Timetra/releases/latest/download/Timetra.exe">Скачать <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a>
+</div>
 </header>
 <main>
 <section class="hero wrap">
@@ -58,14 +67,14 @@
 <section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
   <h2 id="gallery-title">Timetra в работе</h2>
   <div class="screens">
-    <a href="./screenshots/schedule.webp" aria-current="true" data-caption="Сравните расписание классов и посмотрите, какие уроки ещё нужно расставить.">Расписание</a>
-    <a href="./screenshots/load.webp" data-caption="Проверьте, сколько уроков по каждому предмету уже стоит в сетке на две недели.">Нагрузка</a>
-    <a href="./screenshots/refs.webp" data-caption="Укажите предметы учителя и время, когда он не может вести занятия.">Справочники</a>
-    <a href="./screenshots/check.webp" data-caption="Перейдите от предупреждения к уроку, который попал на недоступное для учителя время.">Проверка</a>
-    <a href="./screenshots/substitutions.webp" data-caption="Посмотрите, у каких классов изменился кабинет или отменился урок в выбранный день.">Замены</a>
+    <a href="./screenshots/light/schedule.webp" aria-current="true" data-caption="Сравните расписание классов и посмотрите, какие уроки ещё нужно расставить.">Расписание</a>
+    <a href="./screenshots/light/load.webp" data-caption="Проверьте, сколько уроков по каждому предмету уже стоит в сетке на две недели.">Нагрузка</a>
+    <a href="./screenshots/light/refs.webp" data-caption="Укажите предметы учителя и время, когда он не может вести занятия.">Справочники</a>
+    <a href="./screenshots/light/check.webp" data-caption="Перейдите от предупреждения к уроку, который попал на недоступное для учителя время.">Проверка</a>
+    <a href="./screenshots/light/substitutions.webp" data-caption="Посмотрите, у каких классов изменился кабинет или отменился урок в выбранный день.">Замены</a>
   </div>
-  <a class="shot" href="./screenshots/schedule.webp" aria-label="Увеличить снимок">
-    <img width="1440" height="900" loading="lazy" src="./screenshots/schedule.webp" alt="Timetra: Расписание">
+  <a class="shot" href="./screenshots/light/schedule.webp" aria-label="Увеличить снимок">
+    <img width="1440" height="900" loading="lazy" src="./screenshots/light/schedule.webp" alt="Timetra: Расписание">
     <span aria-hidden="true">⛶</span>
   </a>
   <p aria-live="polite">Сравните расписание классов и посмотрите, какие уроки ещё нужно расставить.</p>

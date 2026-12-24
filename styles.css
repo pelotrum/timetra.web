@@ -86,7 +86,7 @@ footer .wrap{position:relative}
 .screens,.controls{display:flex;align-items:center;gap:8px}
 .screens{flex-wrap:wrap;margin:28px 0 22px}
 .screens a,.controls button{font:600 16px/1.4 'Segoe UI',sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 16px;transition:background .2s,color .2s}
-.screens a:hover{background:#e8f2e9}
+.screens a:not([aria-current]):hover{background:#e8f2e9}
 .screens [aria-current=true]{background:var(--green);color:white}
 .shot{display:block;position:relative;cursor:zoom-in}
 .shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 12px 26px #123d341c}
@@ -101,6 +101,38 @@ footer .wrap{position:relative}
 .controls button{background:transparent;color:white;border-color:#ffffff50;font-size:22px;cursor:pointer;padding:5px;width:44px}
 .controls button:hover{background:var(--green)}
 @media(max-width:790px){header nav{display:none}.screens a{padding:9px 11px;font-size:14px}.shot span{font-size:18px;width:28px;line-height:28px}}
+
+/* Переключатель показывает тему, на которую можно перейти. */
+.header-actions{display:flex;align-items:center;gap:12px}
+#theme{color:var(--ink);border:1px solid var(--line);background:transparent;border-radius:11px;padding:0;width:42px;height:42px;cursor:pointer}
+#theme:not([hidden]){display:grid;place-items:center}
+#theme:hover{color:var(--green);border-color:currentColor}
+:root:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
+@media(max-width:960px){header nav{display:none}}
+@media(max-width:420px){.header-actions{gap:6px}header .button{padding:8px 10px}header .button svg{display:none}#theme{width:38px;height:38px}}
+
+/* В тёмной теме мятный акцент используется с тёмным текстом. */
+:root[data-theme=dark]{color-scheme:dark;--paper:#101c1a;--ink:#e7f6ef;--green:#85e0bc;--line:#345048}
+[data-theme=dark] :is(p,.version){color:#b5cbc3}
+[data-theme=dark] .features,[data-theme=dark] .screens a:not([aria-current]):hover{background:#192e29}
+[data-theme=dark] :is(.intro .button,.screens [aria-current=true],header .button:hover,.controls button:hover){background:var(--green);color:#0b3026}
+[data-theme=dark] .intro .button:hover{background:#a6efd2}
+[data-theme=dark] article svg{stroke:#123d34}
+[data-theme=dark] footer{background:#091411}
+[data-theme=dark] #copy-status{background:#23453b}
+[data-theme=dark] .shot img{outline:1px solid var(--line)}
+
+/* Цвета предметов остаются различимыми на тёмной странице блокнота. */
+[data-theme=dark] .book{background:#1c332f;border-color:#54736a;box-shadow:0 1cqw #37504a,0 1.25cqw #0b1714,0 2.6cqw #397e68,0 2.9cqw #0b1714,1cqw 5cqw 6cqw #0003}
+[data-theme=dark] .caption button{background:#284c41}
+[data-theme=dark] .caption button:hover{background:#346353}
+[data-theme=dark] .grid :is(small,b){color:#b5cbc3}
+[data-theme=dark] .grid span{background:#275745}
+[data-theme=dark] .grid .y{background:#594925}
+[data-theme=dark] .grid .b{background:#28495f}
+[data-theme=dark] .grid .r{background:#644034}
+[data-theme=dark] .grid .v{background:#494066}
+[data-theme=dark] .doodle>path{stroke:#85e0bc}
 
 /* Отключаем также плавную прокрутку при переходах по якорям. */
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:after{animation:none!important;transition:none!important}}

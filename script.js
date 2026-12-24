@@ -127,3 +127,35 @@ for (const surface of [shot, viewer.querySelector('img')]) {
     start = null;
   }, {passive:false});
 }
+
+// Не сбрасываем выбранный раздел при смене темы.
+const themeButton = document.querySelector('#theme');
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === 'dark';
+  themeButton.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+  themeButton.setAttribute('aria-label', themeButton.title);
+  for (const screen of screens) {
+    const file = screen.pathname.split('/').pop();
+    screen.href = `./screenshots/${dark ? '' : 'light/'}${file}`;
+  }
+  const url = screens[current].href;
+  shot.href = url;
+  shot.querySelector('img').src = url;
+  if (viewer.open) viewer.querySelector('img').src = url;
+}
+
+applyTheme(document.documentElement.dataset.theme);
+themeButton.hidden = false;
+themeButton.addEventListener('click', () => {
+  themePreference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(themePreference);
+  try {
+    localStorage.setItem('timetra-theme', themePreference);
+  } catch {
+    // Браузер может запрещать запись настроек.
+  }
+});
+systemDark.addEventListener('change', event => {
+  if (!themePreference) applyTheme(event.matches ? 'dark' : 'light');
+});
